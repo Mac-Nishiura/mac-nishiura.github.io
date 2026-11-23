@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadratic Equation Solver</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f4e79;
+        }
+
+        .equation {
+            text-align: center;
+            font-size: 24px;
+            margin: 25px 0;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            font-size: 18px;
+            background-color: #1f77b4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #155a8a;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #eaf3ff;
+            border-radius: 8px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Quadratic Equation Solver</h1>
+
+    <div class="equation">
+        ax² + bx + c = 0
+    </div>
+
+    <label for="a">Coefficient a:</label>
+    <input type="number" id="a" step="any" value="1">
+
+    <label for="b">Coefficient b:</label>
+    <input type="number" id="b" step="any" value="-5">
+
+    <label for="c">Constant c:</label>
+    <input type="number" id="c" step="any" value="6">
+
+    <button onclick="solveEquation()">Solve</button>
+
+    <div id="result">
+        Enter the coefficients and click Solve.
+    </div>
+
+</div>
+
+<script>
+
+function solveEquation() {
+
+    // Get input values
+    const a = Number(document.getElementById("a").value);
+    const b = Number(document.getElementById("b").value);
+    const c = Number(document.getElementById("c").value);
+
+    const result = document.getElementById("result");
+
+    // Check whether a, b and c are valid numbers
+    if (
+        document.getElementById("a").value === "" ||
+        document.getElementById("b").value === "" ||
+        document.getElementById("c").value === ""
+    ) {
+        result.innerHTML =
+            "<span class='error'>Please enter all three coefficients.</span>";
+        return;
+    }
+
+    // Check whether this is a quadratic equation
+    if (a === 0) {
+        result.innerHTML =
+            "<span class='error'>Coefficient a must not be zero.</span>";
+        return;
+    }
+
+    // Calculate the discriminant
+    const D = b * b - 4 * a * c;
+
+    let answer = "";
+
+    answer += "<strong>Discriminant:</strong> D = " + D + "<br>";
+
+    // Case 1: Two distinct real roots
+    if (D > 0) {
+
+        const x1 = (-b + Math.sqrt(D)) / (2 * a);
+        const x2 = (-b - Math.sqrt(D)) / (2 * a);
+
+        answer += "<strong>Two distinct real roots</strong><br>";
+        answer += "x₁ = " + x1 + "<br>";
+        answer += "x₂ = " + x2;
+
+    }
+
+    // Case 2: One repeated real root
+    else if (D === 0) {
+
+        const x = -b / (2 * a);
+
+        answer += "<strong>One repeated real root</strong><br>";
+        answer += "x = " + x;
+
+    }
+
+    // Case 3: Two complex roots
+    else {
+
+        const realPart = -b / (2 * a);
+        const imaginaryPart = Math.sqrt(-D) / (2 * a);
+
+        answer += "<strong>Two complex roots</strong><br>";
+
+        answer += "x₁ = " + realPart +
+                  " + " + Math.abs(imaginaryPart) + "i<br>";
+
+        answer += "x₂ = " + realPart +
+                  " - " + Math.abs(imaginaryPart) + "i";
+    }
+
+    result.innerHTML = answer;
+}
+
+</script>
+
+</body>
+</html>
